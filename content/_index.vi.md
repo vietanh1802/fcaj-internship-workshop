@@ -7,17 +7,17 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Trần Đăng Khoa
+&emsp; **Họ và tên:** Vũ Đức Việt Anh
 
-&emsp; **Số điện thoại:** 0902937994
+&emsp; **Số điện thoại:** 0797598184
 
-&emsp; **Email:** dangkhoatran0511@gmail.com
+&emsp; **Email:** anh.vu3577@hcmut.edu.vn
 
 &emsp; **Trường:** Đại học Bách Khoa Thành phố Hồ Chí Minh
 
 &emsp; **Ngành:** Khoa học máy tính
 
-&emsp; **Lớp:** CC23KHM4
+&emsp; **Lớp:** CC23KHM2
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 

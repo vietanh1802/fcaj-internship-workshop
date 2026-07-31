@@ -45,4 +45,7 @@ pre: " <b> 1.1. </b> "
   * Gắn EBS volume
 
 * Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
+
+* Chọn `ap-southeast-1` (Singapore) làm region cho toàn dự án và ghi lại lý do: đặt compute và storage cùng region giúp tránh độ trễ liên vùng ở mỗi lần tải artifact, đồng thời lưu lượng EC2 ↔ S3 trong cùng region không mất phí. Quyết định này về sau nằm trong mọi tài nguyên được tạo, nên phải chọn có chủ đích ngay từ đầu.
+
+* Ghi nhận Elastic IP là lời giải cho một vấn đề dự án sẽ gặp về sau — IP public mặc định đổi sau mỗi lần stop/start, đủ để làm hỏng âm thầm mọi thứ đang trỏ tới một địa chỉ cố định.

@@ -10,17 +10,17 @@ chapter: false
 
 
 ### Student Information:
-&emsp; **Full Name:** Tran Dang Khoa
+&emsp; **Full Name:** Vu Duc Viet Anh
 
-&emsp; **Phone Number:** 0902937994
+&emsp; **Phone Number:** 0797598184
 
-&emsp; **Email:** dangkhoatran0511@gmail.com
+&emsp; **Email:** anh.vu3577@hcmut.edu.vn
 
 &emsp; **University:** Ho Chi Minh City University of Technology
 
 &emsp; **Major:** Computer Science
 
-&emsp; **Class:** CC23KHM4
+&emsp; **Class:** CC23KHM2
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 

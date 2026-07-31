@@ -45,4 +45,7 @@ pre: " <b> 1.1. </b> "
   * Attaching an EBS volume
 
 * Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+
+* Chose `ap-southeast-1` (Singapore) as the project's home region and recorded the reason: keeping compute and storage in the same region avoids cross-region latency on every artifact download and keeps EC2-to-S3 traffic free. This decision ends up embedded in every resource created later, so it was made deliberately rather than by default.
+
+* Noted Elastic IP as the answer to a problem the project will hit later — a default public IP changes on every stop/start, which would silently break anything pointing at a literal address.
