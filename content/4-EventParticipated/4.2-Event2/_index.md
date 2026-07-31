@@ -1,56 +1,45 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-06-20
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
 
-# Summary Report: AI Agent Build Week
+# Summary Report: FCAJ Workshop
 
 ### Event Information
 
-&emsp; **Event Name:** AI Agent Build Week
+&emsp; **Event Name:** FCAJ Workshop
 
-&emsp; **Date & Time:** July 25, 2026
+&emsp; **Date & Time:** June 20, 2026
 
-&emsp; **Location:** *(to be added)*
+&emsp; **Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
 
 &emsp; **Role:** Attendee
 
-### Event Content
+### Event Overview
 
-Attended the "AI Agent Build Week" workshop organized by FCAJ. During the event, teams that had competed in the hackathon came to share how they built their projects — from ideation, design, and deployment, to the challenges they faced along the way. The teams also shared how they used AWS services to solve problems within their projects.
+This workshop was organized by FCAJ as an interactive AWS learning activity. Instead of only listening to a presentation, participants worked in teams and answered questions prepared by the organizers. The questions covered different AWS services and required each team to discuss before choosing an answer.
 
-### Favorite Projects
+The team-based format made the workshop more active. It encouraged everyone to think quickly, explain ideas to teammates, and connect AWS concepts with practical situations.
 
-- **KFC conversational ordering:** A chatbot project that lets customers place orders at KFC through conversation.
-- **Anti-money laundering system:** A system that helps banks and financial institutions detect and prevent money laundering activities.
+### Key Takeaways
 
-### What I Learned
+- I reviewed important AWS service groups and became more familiar with how services such as compute, storage, identity, and networking can work together in a cloud solution.
 
-- End-to-End AI Agent Development Pipeline: Gained a comprehensive understanding of the complete lifecycle of AI-driven products, spanning from initial problem identification and architectural design to cloud deployment and continuous monitoring.
+- I practiced choosing services based on the needs of a scenario. This helped me understand that cloud design is not only about knowing service names, but also about matching each service to a real requirement.
 
-- Practical Cloud & AI Integration: Learned how top-performing teams effectively leverage AWS cloud infrastructure to handle data processing, model hosting, and real-time execution required for intelligent AI agents.
+- I improved my ability to discuss technical options with other people. During the Q&A rounds, the team had to compare answers quickly and agree on the most reasonable choice.
 
-- Overcoming Engineering Trade-offs: Absorbed valuable insights into managing real-world constraints such as API latency, system scalability, security protocols, and cost management when deploying complex AI solutions.
+- The workshop motivated me to continue learning AWS in a more structured way, especially around architecture, security, and deployment.
 
-- Product-Oriented Mindset: Realized the importance of aligning advanced technical architecture with actual business logic and target user experiences, ensuring that technical innovations translate directly into core user value.
+### Reflection and Photos
 
-### Experience & Photos
+The atmosphere was energetic because the workshop included competition, discussion, and quick responses. This made the knowledge easier to remember than a normal lecture.
 
-- Event Atmosphere & Community Spirit: The workshop offered an exceptionally engaging environment where passion for technology was evident throughout every presentation. Observing the hackathon teams recount their journeys fostered an inspiring space for technical exchange and professional networking.
+For me, the most useful part was seeing how AWS questions can be turned into real scenarios. It helped me connect theory with the kind of decision-making that engineers use when building cloud systems.
 
-- Personal Takeaways: Hearing first-hand accounts of the technical hurdles and design choices behind successful projects provided a highly pragmatic perspective that textbook learning often lacks. It was especially rewarding to see how abstract concepts in AI and cloud architecture were applied to solve tangible domain-specific problems.
-
-- Overall Reflection: Attending this event proved to be an invaluable experience, broadening my technical horizons and greatly motivating me to explore advanced AI agent frameworks and cloud integration paradigms in upcoming projects.
-
-![KFC Order Liveboard demo](/images/4-EventsParticipated/event2_1.png)
-*A team demoing the "KFC Order Liveboard" — tracking orders and AI agent activity in real time.*
-
-![AABW - Adaptive AML/KYT Workflow Engine architecture](/images/4-EventsParticipated/event2_2.png)
-*The "AABW - Adaptive AML/KYT Workflow Engine" architecture for detecting and handling suspicious transactions.*
-
-![At the AI Agent Build Week event](/images/4-EventsParticipated/event2_3.png)
-*A moment from attending the AI Agent Build Week event.*
+![Team-based Q&A round at the FCAJ Workshop](/images/4-EventsParticipated/event1.png)
+*A team discussing an AWS scenario during the workshop.*

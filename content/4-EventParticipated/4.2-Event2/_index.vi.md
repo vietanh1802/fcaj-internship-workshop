@@ -1,56 +1,45 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-06-20
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
 
-# Bài thu hoạch: AI Agent Build Week
+# Bài thu hoạch: Workshop FCAJ
 
 ### Thông tin sự kiện
 
-&emsp; **Tên sự kiện:** AI Agent Build Week
+&emsp; **Tên sự kiện:** FCAJ Workshop
 
-&emsp; **Thời gian:** 25/07/2026
+&emsp; **Thời gian:** 20/06/2026
 
-&emsp; **Địa điểm:** *(bổ sung sau)*
+&emsp; **Địa điểm:** Tầng 26, Tòa nhà Bitexco, 02 Hải Triều, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
 
 &emsp; **Vai trò:** Người tham dự
 
-### Nội dung sự kiện
+### Tổng quan sự kiện
 
-Tham gia workshop "AI Agent Build Week" do FCAJ tổ chức. Trong sự kiện, các đội đã thi đấu hackathon tới chia sẻ lại cách họ triển khai dự án của mình, từ các bước hình thành ý tưởng, thiết kế, triển khai, cho đến các vấn đề gặp phải trong quá trình thực hiện. Các đội cũng chia sẻ cách họ sử dụng các dịch vụ AWS để giải quyết vấn đề trong dự án của mình.
+Workshop này được FCAJ tổ chức theo hình thức học AWS có tương tác. Thay vì chỉ nghe trình bày một chiều, người tham dự được chia đội và cùng trả lời các câu hỏi do ban tổ chức đưa ra. Nội dung câu hỏi xoay quanh nhiều dịch vụ AWS khác nhau và yêu cầu các đội phải thảo luận trước khi chọn đáp án.
 
-### Các dự án ấn tượng
+Hình thức thi theo đội giúp buổi workshop sôi nổi hơn. Mọi người cần suy nghĩ nhanh, giải thích ý kiến cho nhau và liên hệ kiến thức AWS với các tình huống thực tế.
 
-- **KFC conversational ordering:** Dự án chatbot cho phép khách hàng đặt hàng tại KFC thông qua các cuộc trò chuyện.
-- **Hệ thống chống rửa tiền:** Dự án hệ thống giúp các ngân hàng và tổ chức tài chính phát hiện, ngăn chặn các hoạt động rửa tiền.
+### Điều em rút ra
 
-### Những gì học được
+- Em ôn lại được các nhóm dịch vụ AWS quan trọng và hiểu rõ hơn cách compute, storage, identity và networking có thể kết hợp trong một giải pháp cloud.
 
-- Quy trình phát triển AI Agent toàn diện: Tiếp thu góc nhìn tổng quan về toàn bộ vòng đời của một sản phẩm AI, từ bước định hình ý tưởng, thiết kế kiến trúc hệ thống cho đến khâu triển khai lên hạ tầng đám mây và tối ưu hóa vận hành.
+- Em luyện cách chọn dịch vụ dựa trên yêu cầu của từng tình huống. Điều này giúp em hiểu rằng thiết kế cloud không chỉ là nhớ tên dịch vụ, mà còn là biết dịch vụ nào phù hợp với nhu cầu cụ thể.
 
-- Tích hợp công nghệ Cloud & AI vào thực tế: Hiểu rõ cách các đội thi xuất sắc kết hợp hạ tầng đám mây AWS với các mô hình trí tuệ nhân tạo để xử lý dữ liệu, phản hồi thời gian thực và đảm bảo hiệu năng cho các ứng dụng thông minh.
+- Em có thêm kinh nghiệm trao đổi lựa chọn kỹ thuật với người khác. Trong các vòng hỏi đáp, cả đội phải so sánh nhiều đáp án và thống nhất phương án hợp lý nhất.
 
-- Tư duy giải quyết bài toán kỹ thuật thực tế: Học hỏi được những kinh nghiệm đắt giá trong việc xử lý các rào cản kỹ thuật như độ trễ hệ thống (latency), khả năng mở rộng (scalability), tính bảo mật và bài toán tối ưu chi phí khi đưa AI vào sản phẩm.
+- Buổi workshop tạo thêm động lực để em học AWS có hệ thống hơn, đặc biệt là các phần kiến trúc, bảo mật và triển khai.
 
-- Tư duy phát triển sản phẩm hướng người dùng: Nhận thức sâu sắc về việc kết nối giữa kiến trúc kỹ thuật phức tạp với bài toán kinh doanh và trải nghiệm người dùng cuối, đảm bảo giải pháp công nghệ mang lại giá trị thực tiễn cao nhất.
+### Cảm nhận và hình ảnh
 
-### Trải nghiệm và hình ảnh
+Không khí sự kiện khá năng động vì có thi đấu, thảo luận và trả lời nhanh. Nhờ vậy, kiến thức trở nên dễ nhớ hơn so với một buổi nghe giảng thông thường.
 
-- Không khí sự kiện & Tinh thần kết nối: Buổi workshop mang lại một không khí vô cùng nhiệt huyết và truyền cảm hứng. Việc lắng nghe trực tiếp hành trình phát triển dự án từ các đội thi hackathon đã tạo nên một không gian giao lưu kỹ thuật mở cởi mở, giàu tính kết nối.
+Với em, phần hữu ích nhất là thấy các câu hỏi AWS được đặt vào tình huống cụ thể. Điều đó giúp em nối kiến thức lý thuyết với cách kỹ sư đưa ra quyết định khi xây dựng hệ thống cloud.
 
-- Ấn tượng cá nhân: Những chia sẻ chân thực về khó khăn thực tế và cách đưa ra quyết định kiến trúc của các đội thi giúp tôi tích lũy được nhiều góc nhìn thực chiến mà sách vở ít khi đề cập. Rất ấn tượng khi thấy những khái niệm AI và Cloud lý thuyết được hiện thực hóa thành các sản phẩm giải quyết bài toán cụ thể.
-
-- Đánh giá chung: Đây là một trải nghiệm đặc biệt giá trị, giúp mở rộng góc nhìn chuyên môn và tiếp thêm động lực lớn để tôi chủ động nghiên cứu, áp dụng các mô hình AI Agent cũng như kiến trúc Cloud vào các dự án cá nhân trong tương lai.
-
-![Demo KFC Order Liveboard](/images/4-EventsParticipated/event2_1.png)
-*Đội thi trình bày demo "KFC Order Liveboard" — theo dõi đơn hàng và hoạt động AI Agent theo thời gian thực.*
-
-![Kiến trúc AABW - Adaptive AML/KYT Workflow Engine](/images/4-EventsParticipated/event2_2.png)
-*Kiến trúc hệ thống "AABW - Adaptive AML/KYT Workflow Engine" giúp phát hiện và xử lý các giao dịch đáng ngờ.*
-
-![Tại sự kiện AI Agent Build Week](/images/4-EventsParticipated/event2_3.png)
-*Khoảnh khắc tham gia sự kiện AI Agent Build Week.*
+![Vòng hỏi đáp theo đội tại Workshop FCAJ](/images/4-EventsParticipated/event1.png)
+*Một đội đang thảo luận tình huống AWS trong workshop.*

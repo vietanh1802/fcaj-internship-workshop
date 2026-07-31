@@ -6,9 +6,20 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là nhứng món quà và những khoảnh khắc rất tuyệt vời.
+Trong kỳ thực tập, em đã tham gia 3 sự kiện liên quan đến FCAJ. Mỗi sự kiện có một cách học khác nhau: lắng nghe chia sẻ cộng đồng, tham gia workshop kiến thức AWS và xem các đội trình bày dự án trong AI Agent Build Week.
 
 ### [Event 1](4.1-Event1/)
+&emsp;**Tên sự kiện:** FCAJ Community Day
+
+&emsp;**Thời gian:** 06/06/2026
+
+&emsp;**Địa điểm:** Không nêu rõ
+
+&emsp;**Vai trò trong sự kiện:** Người tham dự 
+
+---
+
+### [Event 2](4.2-Event2/)
 &emsp;**Tên sự kiện:** Workshop FCAJ
 
 &emsp;**Thời gian:** 20/06/2026
@@ -17,9 +28,9 @@ Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là
 
 &emsp;**Vai trò trong sự kiện:** Người tham dự 
 
+---
 
-
-### [Event 2](4.2-Event2/)
+### [Event 3](4.3-Event3/)
 &emsp;**Tên sự kiện:** AI Agent Build Week
 
 &emsp;**Thời gian:** 25/07/2026
@@ -27,4 +38,3 @@ Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là
 &emsp;**Địa điểm:** Tầng 26, Tòa nhà Bitexco, 02 Hải Triều, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
 
 &emsp;**Vai trò trong sự kiện:** Người tham dự 
-

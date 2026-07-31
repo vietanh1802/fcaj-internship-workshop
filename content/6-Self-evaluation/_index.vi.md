@@ -6,48 +6,46 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
+Trong thời gian thực tập tại **FCAJ** từ **15/6/2026** đến **14/8/2026**, tôi có cơ hội học thêm kiến thức mới, luyện tập những gì đã học ở trường và áp dụng vào môi trường làm việc thực tế.  
+Dự án chính của tôi là **triển khai hệ thống RAG để trả lời các câu hỏi đa bước bằng bộ dữ liệu HotpotQA**. Qua dự án này, tôi hiểu rõ hơn về **dịch vụ AWS, hệ thống RAG, viết tài liệu kỹ thuật, Hugo, GitHub Actions và cách sửa lỗi trong quá trình làm việc**.
 
-Trong suốt thời gian thực tập tại **FCAJ** từ **15/6/2026** đến **14/8/2026**, tôi đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
-Tôi đã tham gia **triển khai RAG để giải quyết các câu hỏi suy luận đa bước (multi-hop reasoning) với bộ dữ liệu HotpotQA**, qua đó cải thiện kỹ năng **sử dụng dịch vụ AWS, thiết kế hệ thống RAG, viết tài liệu kỹ thuật, triển khai trang web tĩnh với Hugo và GitHub Actions, cùng khả năng giải quyết vấn đề/debug**.  
+Về tác phong, tôi cố gắng hoàn thành công việc có trách nhiệm, tuân thủ nội quy thực tập và trao đổi với mentor, đồng nghiệp khi cần hỗ trợ hoặc góp ý.
 
-Về tác phong, tôi luôn cố gắng hoàn thành tốt nhiệm vụ, tuân thủ nội quy, và tích cực trao đổi với đồng nghiệp để nâng cao hiệu quả công việc.
+Dưới đây là phần tự đánh giá của tôi trong kỳ thực tập:
 
-Để phản ánh một cách khách quan quá trình thực tập, tôi xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
-
-
-| STT | Tiêu chí                                              | Mô tả                                                                                                                                                                              | Tốt | Khá | Trung bình |
-| --- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | --- | ---------- |
-| 1   | **Kiến thức và kỹ năng chuyên môn (AWS & RAG)**         | Nắm vững các dịch vụ AWS cốt lõi (EC2, S3, IAM, VPC endpoints) được áp dụng trong workshop kết nối hybrid, đồng thời triển khai thực tế một pipeline RAG để giải quyết câu hỏi suy luận đa bước trên bộ dữ liệu HotpotQA | ✅   | ☐   | ☐          |
-| 2   | **Khả năng học hỏi (dịch vụ & công cụ AWS mới)**        | Tiếp thu nhanh các dịch vụ AWS mới (S3 Metadata/Annotations, Cost Categories, Glue, Amplify, Cognito) và framework Hugo chỉ trong vài tuần, đủ hiểu rõ để viết thành hai bài blog kỹ thuật | ✅   | ☐   | ☐          |
-| 3   | **Chủ động**                                            | Chủ động thử nghiệm các chiến lược truy xuất (retrieval) khác nhau cho pipeline RAG/HotpotQA thay vì chỉ làm theo yêu cầu tối thiểu, tự phát hiện và khắc phục các lỗi triển khai GitHub Pages (baseURL, canonifyURLs, đường dẫn ảnh) mà không cần ai nhắc | ✅   | ☐   | ☐          |
-| 4   | **Tinh thần trách nhiệm**                               | Hoàn thành worklog hằng tuần, các bài lab workshop và bài blog đúng hạn, đồng thời luôn cập nhật danh sách công việc của dự án RAG | ✅   | ☐   | ☐          |
-| 5   | **Kỷ luật**                                             | Nhìn chung tuân thủ nhịp độ báo cáo hằng tuần, nhưng một vài worklog và bài blog vẫn hoàn thành sát hạn thay vì được dàn đều | ☐   | ✅   | ☐          |
-| 6   | **Tính cầu tiến**                                       | Tiếp thu phản hồi từ mentor khá nhanh, chẳng hạn điều chỉnh pipeline RAG dựa trên kết quả đánh giá và sửa các lỗi build/theme của Hugo sau khi được góp ý | ✅   | ☐   | ☐          |
-| 7   | **Giao tiếp**                                           | Trình bày công việc kỹ thuật khá tốt bằng văn bản (blog, proposal, worklog), nhưng vẫn cần súc tích và có cấu trúc hơn khi báo cáo tiến độ trực tiếp với mentor | ☐   | ✅   | ☐          |
-| 8   | **Hợp tác nhóm**                                        | Phối hợp tốt với mentor và các bạn thực tập sinh FCAJ trong workshop kết nối hybrid S3 và các buổi review blog của study group | ✅   | ☐   | ☐          |
-| 9   | **Ứng xử chuyên nghiệp**                                | Tuân thủ nội quy thực tập, cư xử lịch sự với mentor và cộng đồng AWS Study Group khi chia sẻ blog | ✅   | ☐   | ☐          |
-| 10  | **Tư duy giải quyết vấn đề**                            | Tự mình debug và xử lý các vấn đề kỹ thuật cụ thể, như file ảnh avatar bị gắn sai định dạng, lỗi build GitHub Actions, và các lỗi suy luận trong pipeline RAG | ✅   | ☐   | ☐          |
-| 11  | **Đóng góp vào dự án/tổ chức (dự án RAG & nội dung blog)** | Đóng góp một pipeline RAG hoạt động được cho bài toán hỏi-đáp đa bước trên HotpotQA, nội dung blog chất lượng, và bài viết workshop mà team có thể dùng làm tài liệu tham khảo | ✅   | ☐   | ☐          |
-| 12  | **Tổng thể**                                            | Hoàn thành các mục tiêu thực tập, tạo ra sản phẩm kỹ thuật cụ thể (triển khai RAG, blog, proposal, workshop), và tiến bộ đều ở hầu hết các tiêu chí | ✅   | ☐   | ☐          |
+| STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Kiến thức và kỹ năng kỹ thuật (AWS & RAG)** | Tôi hiểu và sử dụng được các dịch vụ AWS quan trọng như EC2, S3, IAM và VPC endpoints. Tôi cũng xây dựng và triển khai được pipeline RAG cho câu hỏi đa bước trên HotpotQA. | ✅ | ☐ | ☐ |
+| 2 | **Khả năng học hỏi** | Tôi học thêm các dịch vụ và công cụ mới như S3 Metadata, Cost Categories, Glue, Amplify, Cognito và Hugo trong thời gian ngắn, sau đó áp dụng vào blog và dự án. | ✅ | ☐ | ☐ |
+| 3 | **Chủ động** | Tôi chủ động thử nhiều cách truy xuất dữ liệu cho dự án RAG và tự sửa các lỗi GitHub Pages như baseURL, canonifyURLs và đường dẫn ảnh. | ✅ | ☐ | ☐ |
+| 4 | **Trách nhiệm** | Tôi hoàn thành worklog hằng tuần, nội dung workshop, bài blog và theo dõi các đầu việc chính của dự án RAG. | ✅ | ☐ | ☐ |
+| 5 | **Kỷ luật** | Tôi nhìn chung vẫn theo đúng tiến độ hằng tuần, nhưng một vài worklog và bài blog còn hoàn thành sát hạn. | ☐ | ✅ | ☐ |
+| 6 | **Tinh thần cải thiện** | Tôi tiếp thu góp ý từ mentor và dùng góp ý đó để cải thiện pipeline RAG, cũng như sửa lỗi build hoặc lỗi theme của Hugo. | ✅ | ☐ | ☐ |
+| 7 | **Giao tiếp** | Tôi có thể trình bày công việc qua báo cáo, blog và worklog, nhưng vẫn cần luyện tập thêm để báo cáo trực tiếp với mentor ngắn gọn, rõ ý và có thứ tự hơn. | ☐ | ☐ | ✅ |
+| 8 | **Làm việc nhóm** | Tôi phối hợp với mentor và các bạn thực tập sinh trong workshop kết nối hybrid S3 và các buổi review blog. | ✅ | ☐ | ☐ |
+| 9 | **Thái độ làm việc** | Tôi tuân thủ nội quy thực tập và giao tiếp lịch sự với mentor, đồng nghiệp và cộng đồng AWS Study Group. | ✅ | ☐ | ☐ |
+| 10 | **Giải quyết vấn đề** | Tôi đã tự sửa một số lỗi kỹ thuật như ảnh avatar sai định dạng, lỗi build GitHub Actions và lỗi trong pipeline RAG. | ✅ | ☐ | ☐ |
+| 11 | **Đóng góp cho dự án/team** | Tôi đóng góp một pipeline RAG chạy được, nội dung blog và tài liệu workshop có thể dùng lại làm tài liệu tham khảo. | ✅ | ☐ | ☐ |
+| 12 | **Tổng thể** | Tôi hoàn thành các mục tiêu chính của kỳ thực tập, tạo ra sản phẩm kỹ thuật cụ thể và tiến bộ ở hầu hết các tiêu chí. | ✅ | ☐ | ☐ |
 
 ### Cần cải thiện
 
-* Nâng cao tính kỷ luật bằng cách dàn đều worklog, bài lab workshop và deadline blog thay vì hoàn thành sát hạn
-* Tiếp tục cải thiện kỹ năng giao tiếp — trình bày công việc kỹ thuật súc tích hơn, cả khi viết lẫn khi trao đổi tiến độ trực tiếp với mentor
+* Cải thiện tính kỷ luật bằng cách chia đều thời gian làm worklog, workshop và blog, thay vì hoàn thành gần sát hạn.
+* Cải thiện kỹ năng giao tiếp bằng cách chuẩn bị phần cập nhật tiến độ ngắn gọn và rõ ràng hơn, đặc biệt khi báo cáo trực tiếp với mentor.
 
 ### Đóng góp cá nhân
 
-**Mức độ tự làm**
+**Mức độ tự thực hiện**
 
-* Không chỉ copy mẫu: Toàn bộ pipeline RAG (chunking, indexing, retrieval, hop planning, generation) do tôi tự thiết kế và code, không dùng lại nguyên vẹn một RAG tutorial/template có sẵn.
-* Có tùy biến:
-  * **Thêm feature:** Tự triển khai Query Decomposition (phân rã câu hỏi đa chặng bằng LLM) và Adaptive Hop Planner (lập kế hoạch hop tiếp theo một cách động dựa trên bằng chứng vừa truy hồi được) — cả hai đều vượt ngoài một pipeline RAG "naive" chỉ retrieve một lần rồi generate một lần.
-  * **Thêm service:** Tích hợp Amazon S3 Vectors làm vector store cho production (thay thế ChromaDB cục bộ), cùng một FastAPI service layer với endpoint health-check/warmup riêng.
-  * **Data khác:** Dùng một validation slice của HotpotQA tự xử lý (tự chunking parent/child, tự xây chỉ mục BM25 và vector), không dùng dataset đã tiền xử lý sẵn.
-  * **Cách test khác:** Tự xây bộ eval đo Exact Match/F1 đúng theo chuẩn chấm điểm của HotpotQA, thay vì chỉ chạy demo trên vài câu hỏi mẫu.
+* Tôi không chỉ sao chép một template có sẵn. Tôi tự thiết kế và code các phần chính của pipeline RAG, bao gồm chia nhỏ tài liệu, tạo chỉ mục, tìm nội dung liên quan, lên kế hoạch các bước truy xuất và sinh câu trả lời.
+* Tôi đã tùy chỉnh dự án ở một số điểm:
+  * **Thêm tính năng:** Tôi thêm Query Decomposition, tức là tách một câu hỏi phức tạp thành các câu hỏi nhỏ hơn, và Adaptive Hop Planner, tức là quyết định bước tìm kiếm tiếp theo dựa trên thông tin đã tìm được.
+  * **Thêm dịch vụ:** Tôi dùng Amazon S3 Vectors làm nơi lưu vector cho bản triển khai và xây dựng backend FastAPI với các endpoint kiểm tra trạng thái và khởi động trước.
+  * **Xử lý dữ liệu:** Tôi tự xử lý một phần dữ liệu validation của HotpotQA và tự tạo cả chỉ mục BM25 lẫn chỉ mục vector, thay vì dùng dữ liệu đã xử lý sẵn.
+  * **Đánh giá kết quả:** Tôi xây dựng luồng đánh giá bằng điểm Exact Match và F1 theo cách chấm của HotpotQA, thay vì chỉ thử vài câu hỏi mẫu.
 
-**Reflection ngắn**
+**Nhìn lại ngắn gọn**
 
-* **Khó khăn gặp phải:** Hạn chế lớn nhất nằm ở hạ tầng — vì chỉ dùng được AWS Free Tier (không có GPU), bước cross-encoder reranking (cần chạy một mô hình transformer để tái xếp hạng các candidate đã truy hồi) không thể chạy hiệu quả trong môi trường production, nên phải tắt reranker khi deploy thực tế.
-* **Cách giải quyết:** Tôi thiết kế hệ thống theo hướng graceful degradation — khi reranker bị tắt, pipeline vẫn hoạt động đúng bằng cách giữ nguyên thứ hạng từ hybrid retrieval (BM25 + Vector qua Reciprocal Rank Fusion) thay vì làm sập hệ thống hoặc bắt buộc phải có GPU.
-* **Hướng phát triển trong tương lai:** Nếu có hạ tầng GPU (ví dụ EC2 instance có GPU hoặc một dịch vụ inference managed), tôi sẽ bật lại cross-encoder reranking để cải thiện độ chính xác của ngữ cảnh đưa vào bước sinh câu trả lời, đặc biệt với các câu hỏi multi-hop có nhiều candidate gây nhiễu.
+* **Khó khăn chính:** Hạn chế lớn nhất là hạ tầng. Vì dự án chỉ dùng AWS Free Tier và không có GPU, bước reranking chạy quá chậm khi triển khai thực tế. Vì vậy, tôi phải tắt reranker ở bản deploy.
+* **Cách xử lý:** Tôi thêm hướng chạy dự phòng. Khi reranker bị tắt, hệ thống vẫn hoạt động bằng cách giữ thứ hạng từ hybrid retrieval, tức là kết hợp tìm kiếm theo từ khóa và tìm kiếm theo vector.
+* **Hướng cải thiện:** Nếu sau này có GPU instance hoặc dịch vụ inference được quản lý sẵn, tôi sẽ bật lại reranking để cải thiện chất lượng ngữ cảnh trước khi sinh câu trả lời.
