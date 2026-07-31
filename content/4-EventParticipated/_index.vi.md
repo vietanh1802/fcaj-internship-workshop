@@ -13,7 +13,7 @@ Trong kỳ thực tập, em đã tham gia 3 sự kiện liên quan đến FCAJ. 
 
 &emsp;**Thời gian:** 06/06/2026
 
-&emsp;**Địa điểm:** Không nêu rõ
+&emsp;**Địa điểm:** Tầng 26, Tòa nhà Bitexco, 02 Hải Triều, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
 
 &emsp;**Vai trò trong sự kiện:** Người tham dự 
 

@@ -13,7 +13,7 @@ During the internship, I joined three FCAJ-related events. These events helped m
 
 &emsp;**Date & Time:** June 6, 2026
 
-&emsp;**Location:** Not specified
+&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
 
 &emsp;**Role:** Attendee
 
