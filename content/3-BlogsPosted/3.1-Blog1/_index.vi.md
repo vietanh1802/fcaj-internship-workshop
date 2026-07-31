@@ -6,121 +6,114 @@ chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# Amazon S3 Annotations: Metadata Có Thể Cập Nhật Và Truy Vấn Cho Từng Object
+# Amazon S3 Annotations: Metadata Có Thể Cập Nhật Và Truy Vấn Theo Từng Object
 
 ![Bài viết đã đăng trên nhóm Facebook AWS Study Group VN](/images/BlogsPosted/blog1.png)
 *Đã đăng lên nhóm Facebook AWS Study Group VN.*
 
-Amazon S3 đã hỗ trợ nhiều loại metadata để mô tả và quản lý object, chẳng hạn kích thước, storage class, cùng object tags và user-defined metadata cho các nhu cầu quản lý khác nhau.
+Amazon S3 vốn đã lưu nhiều thông tin cơ bản về object, ví dụ như kích thước, storage class, tags và user-defined metadata. Những cơ chế này hữu ích, nhưng với các workload dữ liệu và AI hiện nay, mỗi file thường cần đi kèm nhiều ngữ cảnh hơn.
 
-Tuy nhiên, trong các pipeline xử lý dữ liệu và AI, một object thường còn đi kèm nhiều thông tin được tạo ra sau quá trình xử lý. Hệ thống có thể tạo transcript, kết quả OCR và bản tóm tắt, đồng thời trích xuất các thông tin quan trọng như tên người, tổ chức, ngày tháng hoặc mã tài liệu. Mô hình cũng có thể sinh nhãn phân loại, embedding, confidence score, cờ phát hiện PII hoặc kết quả kiểm duyệt nội dung. Những metadata này thường vẫn phải được lưu trong cơ sở dữ liệu hoặc file riêng.
+Ví dụ, sau khi một tài liệu, hình ảnh, audio hoặc video được xử lý, hệ thống có thể tạo ra OCR text, transcript, bản tóm tắt, entity được trích xuất, nhãn phân loại, kết quả kiểm duyệt, cờ phát hiện PII hoặc trạng thái xử lý. Nếu toàn bộ thông tin này nằm trong một database riêng, ứng dụng phải tự giữ database đó đồng bộ với object trong S3.
 
-Cách tổ chức này tạo ra hai vấn đề: ứng dụng phải tự giữ metadata đồng bộ với object, đồng thời phải kết nối nhiều hệ thống để tìm được đúng dữ liệu cần sử dụng.
+Amazon S3 Annotations đưa ra một cách tiếp cận khác: lưu các phần metadata có tên riêng ngay cùng với object version mà chúng mô tả. Các metadata này có thể được cập nhật riêng và có thể được đưa vào S3 Metadata để phục vụ truy vấn hoặc phân tích.
 
-Được AWS ra mắt vào tháng 6 năm 2026, Amazon S3 Annotations bổ sung một cách mới để trực tiếp gắn các phần metadata có tên riêng với từng object. Mỗi annotation có thể được cập nhật độc lập và đưa vào S3 Metadata để truy vấn bằng công cụ phân tích hoặc AI agent.
+## 1. Ý tưởng chính
 
-## 1. S3 Annotations là gì?
+Một annotation là một phần metadata có tên, được gắn với một phiên bản cụ thể của S3 object. Giá trị của annotation có thể là văn bản thường hoặc dữ liệu có cấu trúc như JSON, XML hay YAML.
 
-Mỗi annotation là một phần metadata được định danh bằng tên riêng và gắn với một phiên bản cụ thể của S3 object. Nội dung có thể là văn bản thuần hoặc dữ liệu có cấu trúc như JSON, XML và YAML.
+Với một video, các annotation có thể được tổ chức như sau:
 
-Ví dụ, một video có thể đi kèm các annotation sau:
-
-```
+```text
 videos/documentary-2026.mp4
-├── mediainfo
+├── media_details
 ├── transcript
 ├── ai_summary
-├── moderation_result
-└── licensing
+├── moderation
+└── license_info
 ```
 
-Trong đó, `mediainfo` lưu codec và độ phân giải, `transcript` lưu nội dung hội thoại, `ai_summary` lưu bản tóm tắt do AI tạo, `moderation_result` lưu kết quả kiểm duyệt, còn `licensing` mô tả phạm vi và thời hạn bản quyền.
+Trong ví dụ này, `media_details` có thể lưu định dạng và độ phân giải, `transcript` lưu nội dung lời thoại, `ai_summary` lưu phần tóm tắt do AI tạo, `moderation` lưu kết quả kiểm duyệt, còn `license_info` lưu thông tin bản quyền.
 
-Mỗi annotation được quản lý độc lập. Pipeline tạo transcript có thể cập nhật `transcript` mà không phải chỉnh sửa video hoặc ảnh hưởng đến metadata do pipeline khác tạo ra.
+Điểm quan trọng là mỗi annotation được quản lý độc lập. Pipeline tạo transcript có thể cập nhật transcript mà không cần sửa file video gốc và cũng không ảnh hưởng đến metadata do pipeline khác tạo ra.
 
-Mỗi object version có thể có tối đa 1.000 annotation, với dung lượng tối đa 1 MiB cho mỗi annotation, tương đương tối đa 1 GiB metadata annotation. Nhờ đó, annotations có thể chứa những kết quả xử lý chi tiết và có cấu trúc hơn nhiều so với object tags hoặc user-defined metadata.
+Annotations cũng lưu được metadata chi tiết hơn tags. Mỗi object version có thể có tối đa 1.000 annotations, và mỗi annotation có thể có dung lượng tối đa 1 MiB. Vì vậy, tính năng này phù hợp hơn với các kết quả xử lý có nhiều thông tin.
 
-Object chứa dữ liệu gốc. Annotation cho biết dữ liệu đó là gì, đã được xử lý ra sao và đang ở trạng thái nào.
+## 2. Annotations khác gì tags và metadata cũ?
 
-## 2. Vậy S3 Annotations khác gì với tags và metadata hiện có?
-
-S3 Annotations không thay thế các cơ chế metadata hiện có. Mỗi cơ chế được thiết kế cho một mục đích khác nhau:
+S3 đã có nhiều cơ chế metadata khác nhau, và annotations không nhằm thay thế tất cả các cơ chế đó.
 
 ### System-defined metadata
 
-Là các thuộc tính do S3 tự quản lý, chẳng hạn kích thước, storage class và thời điểm tạo object. Loại metadata này mô tả đặc điểm của object nhưng không dùng để lưu thông tin tùy chỉnh từ ứng dụng.
+Đây là metadata do S3 tự quản lý, như kích thước object, storage class và thời điểm tạo. Nó mô tả object nhưng không dùng để lưu dữ liệu tùy chỉnh của ứng dụng.
 
 ### User-defined metadata
 
-Phù hợp với một lượng nhỏ thông tin được xác định khi upload object. Dung lượng bị giới hạn và muốn thay đổi metadata, ứng dụng thường phải ghi lại object.
+Loại này phù hợp với một lượng nhỏ thông tin được truyền vào khi upload object. Tuy nhiên, dung lượng bị giới hạn và khi muốn thay đổi thường phải ghi lại object.
 
 ### Object tags
 
-Phù hợp với các tác vụ vận hành như kiểm soát truy cập, áp dụng lifecycle rule và phân bổ chi phí. Mỗi object version chỉ có thể chứa tối đa 10 cặp key–value ngắn.
+Tags phù hợp với các tác vụ vận hành như access control, lifecycle rules và cost allocation. Tags chỉ là các cặp key-value ngắn và số lượng trên mỗi object version cũng bị giới hạn.
 
 ### S3 Annotations
 
-Phù hợp với metadata chi tiết và có cấu trúc, chẳng hạn transcript, kết quả OCR, nhãn phân loại, trạng thái xử lý hoặc thông tin cấp phép. Mỗi object version có thể chứa tối đa 1.000 annotation và từng annotation có thể được cập nhật độc lập.
+Annotations phù hợp khi metadata lớn hơn, có cấu trúc, được cập nhật sau khi upload hoặc cần dùng cho AI và analytics. Ví dụ gồm transcript, kết quả OCR, entity extraction, kiểm duyệt nội dung, trạng thái xử lý và thông tin bản quyền.
 
-Có thể ghi nhớ sự khác biệt theo cách đơn giản:
+Có thể hiểu ngắn gọn như sau: tags giúp quản lý object, còn annotations giúp ứng dụng hiểu object chứa gì và đã được xử lý như thế nào.
 
-Tags chủ yếu phục vụ việc quản lý object. Annotations cung cấp ngữ cảnh để ứng dụng và AI hiểu nội dung cũng như trạng thái của object.
+## 3. Truy vấn metadata trên toàn bucket
 
-## 3. Từ metadata của từng object đến tìm kiếm trên toàn bucket
+Gắn metadata vào từng object là hữu ích, nhưng nhiều hệ thống cần tìm kiếm trên hàng nghìn hoặc hàng triệu object. Ví dụ, một team có thể cần tìm tất cả video đã được duyệt theo một ngôn ngữ cụ thể, hoặc tất cả tài liệu có thông tin nhạy cảm nhưng chưa được review.
 
-Gắn metadata vào từng object chỉ giải quyết một phần bài toán. Khi bucket chứa hàng triệu object, hệ thống còn phải tìm được đúng dữ liệu dựa trên nội dung và trạng thái của chúng.
+Khi annotations được kết nối với S3 Metadata, AWS có thể đưa các annotation đó vào một bảng Apache Iceberg. Các công cụ như Amazon Athena có thể truy vấn bảng này mà không cần mở từng object.
 
-Khi bật annotation table trong S3 Metadata, S3 tự động đưa annotations vào một bảng Apache Iceberg do AWS quản lý. Bảng này có thể được truy vấn bằng Amazon Athena và các công cụ tương thích với Iceberg.
-
-```
-S3 object → annotations → S3 Metadata → Athena / công cụ Iceberg → ứng dụng hoặc AI agent
+```text
+S3 object -> annotations -> S3 Metadata -> Athena / Iceberg tools -> application
 ```
 
-Nhờ đó, một công ty truyền thông có thể tìm các video đã được kiểm duyệt, có phụ đề tiếng Việt và còn quyền phát hành mà không phải mở từng tệp. Tương tự, một hệ thống xử lý tài liệu có thể tìm các hợp đồng chứa PII nhưng chưa được phê duyệt.
+Điều này đặc biệt hữu ích cho AI agent và công cụ xử lý dữ liệu. Thay vì đọc từng file một cách mù mờ, hệ thống có thể lọc trước theo loại tài liệu, ngôn ngữ, trạng thái xử lý, độ nhạy cảm hoặc các trường annotation khác.
 
-AI agent cũng có thể sử dụng lớp metadata này để thu hẹp phạm vi tìm kiếm trước khi đọc dữ liệu gốc. Thay vì chỉ nhìn thấy một tên object khó hiểu như `archive/file_00873142.pdf`, agent có thể dựa vào annotation về loại tài liệu, ngôn ngữ, trạng thái xử lý hoặc mức độ nhạy cảm.
+Một yêu cầu như:
 
-Một yêu cầu bằng ngôn ngữ tự nhiên như:
+> Tìm các phim xếp hạng PG, có phụ đề tiếng Tây Ban Nha và phát hành trong năm 2023.
 
-> Tìm các phim xếp hạng PG, có phụ đề tiếng Tây Ban Nha và được phát hành trong năm 2023.
+có thể được chuyển thành truy vấn metadata trước khi ứng dụng đọc file video thật.
 
-có thể được chuyển thành truy vấn trên annotations, thay vì phải kết nối và đối chiếu nhiều hệ thống metadata riêng biệt.
+## 4. Khi nào nên dùng S3 Annotations?
 
-## 4. Khi nào S3 Annotations phù hợp?
+S3 Annotations phù hợp khi metadata:
 
-S3 Annotations đáng cân nhắc khi metadata có một hoặc nhiều đặc điểm sau:
-
-* gắn trực tiếp với một object cụ thể;
-* lớn hơn một vài cặp key–value ngắn;
+* gắn trực tiếp với một S3 object;
+* chi tiết hơn mức object tags có thể đáp ứng;
 * có cấu trúc như JSON, XML hoặc YAML;
-* được nhiều pipeline cập nhật theo thời gian;
-* cần được tìm kiếm hoặc phân tích trên nhiều object;
+* được tạo ra hoặc cập nhật sau khi upload;
+* cần được tìm kiếm trên phạm vi cả bucket;
 * cung cấp ngữ cảnh cho công cụ phân tích hoặc AI agent.
 
-Một số tình huống điển hình gồm:
+Một số ví dụ thường gặp:
 
-* **Xử lý tài liệu bằng AI:** lưu kết quả OCR, phân loại, trích xuất thực thể (entity extraction), phát hiện PII và trạng thái phê duyệt.
-* **Quản lý nội dung số:** lưu transcript, phụ đề, kết quả kiểm duyệt, tóm tắt và thông tin bản quyền.
-* **Theo dõi pipeline dữ liệu:** lưu phiên bản schema, trạng thái xử lý, kết quả kiểm tra chất lượng và nguồn gốc dữ liệu.
+* **Xử lý tài liệu bằng AI:** OCR text, phân loại, trích xuất entity, phát hiện PII, trạng thái review.
+* **Thư viện media:** transcript, phụ đề, tóm tắt, kết quả kiểm duyệt, thông tin bản quyền.
+* **Data pipeline:** phiên bản schema, kiểm tra chất lượng dữ liệu, trạng thái xử lý và lineage.
 
-Tuy nhiên, annotations không thay thế mọi hệ thống metadata. Object tags vẫn phù hợp hơn cho access control, lifecycle rule và cost allocation. Cơ sở dữ liệu riêng vẫn cần thiết khi metadata có quan hệ phức tạp, cần giao dịch có độ nhất quán cao hoặc phải cập nhật với độ trễ rất thấp.
+Tuy vậy, annotations không thay thế mọi nơi lưu metadata. Tags vẫn phù hợp hơn cho lifecycle và access policy. Database riêng vẫn cần thiết khi metadata có quan hệ phức tạp, cần giao dịch chặt chẽ hoặc cần cập nhật với độ trễ rất thấp.
 
-## 5. Những điều cần lưu ý
+## 5. Một số điểm cần chú ý
 
-Trước khi triển khai, có bốn điểm quan trọng cần cân nhắc:
+Trước khi dùng S3 Annotations, cần lưu ý một vài điểm:
 
-* Annotation gắn với từng object version. Các phiên bản khác nhau của cùng một object có annotations độc lập.
-* Annotation table không cập nhật tức thời. S3 Metadata phù hợp với khám phá và phân tích dữ liệu hơn là các tác vụ giao dịch thời gian thực.
-* Dung lượng lưu trữ annotation được tính theo mức giá S3 Standard. Điều này vẫn áp dụng khi object gốc nằm trong S3 Glacier hoặc storage class khác.
-* Dung lượng tối đa không phải mục tiêu sử dụng. Không phải mọi dữ liệu liên quan đều nên được đưa vào annotation; một số nội dung vẫn phù hợp hơn khi được lưu thành object riêng hoặc trong cơ sở dữ liệu chuyên dụng.
+* annotations gắn với object version, nên mỗi version có thể có annotation khác nhau;
+* S3 Metadata phù hợp với khám phá và phân tích dữ liệu hơn là cập nhật giao dịch tức thời;
+* dung lượng annotation được tính theo mức giá S3 Standard;
+* dung lượng tối đa không có nghĩa là nên nhồi thật nhiều dữ liệu vào mọi object;
+* cần kiểm tra kỹ hành vi khi copy object, bật replication hoặc dùng versioning nếu hệ thống yêu cầu metadata luôn đồng bộ.
 
-Ngoài ra, cần kiểm tra kỹ hành vi của annotations khi copy object, sử dụng S3 Replication hoặc bật versioning, đặc biệt nếu hệ thống yêu cầu object và metadata luôn xuất hiện đồng thời.
+Nói cách khác, annotations rất hữu ích nhưng vẫn cần được thiết kế với mô hình dữ liệu rõ ràng.
 
 ## Kết luận
 
-Amazon S3 Annotations cho phép gắn các phần metadata có tên riêng với từng object, cập nhật độc lập và đưa vào S3 Metadata để truy vấn trên quy mô lớn. Thay vì phải quản lý toàn bộ ngữ cảnh ở hệ thống bên ngoài, ứng dụng có thể gắn transcript, kết quả/trạng thái xử lý hoặc thông tin bản quyền với chính object mà chúng mô tả.
+Amazon S3 Annotations giúp ứng dụng lưu ngữ cảnh chi tiết gần với object mà nó mô tả. Thay vì đưa mọi transcript, kết quả OCR, trạng thái xử lý hoặc kết quả kiểm duyệt sang một hệ thống khác, pipeline có thể gắn trực tiếp các thông tin đó vào S3 object version và truy vấn lại thông qua S3 Metadata.
 
-S3 Annotations không thay thế object tags hay cơ sở dữ liệu. Nó phù hợp với khoảng trống giữa hai mô hình đó: metadata cần chi tiết và dễ truy vấn hơn tags, nhưng vẫn cần được quản lý cùng dữ liệu trong S3.
+Tính năng này nằm giữa object tags và một metadata database đầy đủ: chi tiết hơn tags, nhưng vẫn được quản lý cùng dữ liệu trong S3.
 
 *Nguồn: AWS – Amazon S3 User Guide, "Annotating your objects"*
 

@@ -6,28 +6,26 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Alongside the CloudHop RAG project, our team also prepared three technical blog posts for the **AWS Study Group VN** community. We used these posts as an opportunity to explore AWS topics beyond the services used directly in our project, so each article focuses on a different part of the AWS ecosystem.
+Besides working on the CloudHop RAG project, our team also wrote three technical posts for the **AWS Study Group VN** community. The goal was to study AWS topics that were not limited to our main project and then explain them in a way that other learners could follow.
 
-Rather than simply summarizing documentation, we tried to understand each topic well enough to explain how it works, why it matters, and where it can be useful in practice. The three posts cover data and metadata management, cloud cost optimization, and distributed databases.
+Each post focuses on a different area of AWS. One discusses metadata for S3 objects, one looks at cloud cost optimization, and one introduces the architecture ideas behind a distributed database service.
 
-### [Blog 1 - Amazon S3 Annotations: Updatable, Queryable Metadata for Each Object](3.1-Blog1/)
+### [Blog 1 - Amazon S3 Annotations: Metadata That Can Be Updated and Queried per Object](3.1-Blog1/)
 
-The first post explores **Amazon S3 Annotations**, a feature for attaching richer and independently updatable metadata directly to S3 objects.
+The first article explains **Amazon S3 Annotations** and how they can store richer metadata directly beside S3 objects.
 
-We focused on use cases such as transcripts, OCR results, AI-generated summaries, classification outputs, processing status, and other metadata commonly produced by data and AI pipelines. The article also compares annotations with object tags and existing S3 metadata, and looks at how annotations can later be queried through S3 Metadata.
+This topic is useful for data and AI workflows where files often produce extra information after processing, such as OCR text, transcripts, summaries, labels, status values, or moderation results. The post also explains how annotations differ from tags and user-defined metadata, and how they can later support search through S3 Metadata.
 
-### [Blog 2 - AWS Cost Optimization: Don't Just Look at the Bill](3.2-Blog2/)
+### [Blog 2 - AWS Cost Optimization: Looking Beyond the Monthly Bill](3.2-Blog2/)
 
-The second post looks at **AWS cost optimization** from a broader engineering perspective.
+The second article discusses **AWS cost optimization** as an engineering practice, not just a budgeting activity.
 
-Instead of treating optimization as simply reducing the monthly bill, we discuss the approach encouraged by the AWS Well-Architected Framework: understanding where cost comes from, relating spending to useful workload output, matching resources to actual demand, assigning clear ownership, and reviewing costs continuously.
+It focuses on understanding where cost comes from, connecting spending with business output, adjusting resources based on real usage, assigning clear ownership, and reviewing cost regularly. This helped us see that a cloud system should be evaluated not only by whether it works, but also by whether it uses resources sensibly.
 
-This topic was also relevant to our internship work because the architecture of a cloud application should consider not only whether it works, but also whether its resources are being used reasonably.
+### [Blog 3 - Amazon Aurora DSQL: Strong Consistency in a Distributed Database](3.3-Blog3/)
 
-### [Blog 3 - Amazon Aurora DSQL: When a Distributed Database No Longer Has to Trade Off Speed for Consistency](3.3-Blog3/)
+The third article introduces **Amazon Aurora DSQL** and the distributed database concepts behind it.
 
-The third post explores **Amazon Aurora DSQL** and the distributed-systems ideas behind its architecture.
+The post explains how Aurora DSQL separates query execution, transaction validation, journaling, and storage. It also covers Optimistic Concurrency Control and why schema design matters when many users update data at the same time.
 
-We looked at how Aurora DSQL separates query processing, transaction coordination, journaling, and storage, as well as how Optimistic Concurrency Control supports strongly consistent distributed transactions. This article gave our team the chance to study an AWS service outside the direct scope of CloudHop RAG and learn more about the design of distributed database systems.
-
-Together, the three posts helped us broaden our understanding of AWS beyond the project itself while practicing how to communicate technical topics in a clear and practical way.
+Writing these posts helped our team learn AWS from a wider perspective and practice turning technical research into clear, practical explanations.

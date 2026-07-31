@@ -6,63 +6,71 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# Amazon Aurora DSQL: Khi Cơ Sở Dữ Liệu Phân Tán Không Còn Phải Đánh Đổi Giữa Tốc Độ Và Tính Nhất Quán
+# Amazon Aurora DSQL: Tính Nhất Quán Mạnh Trong Cơ Sở Dữ Liệu Phân Tán
 
 ![Bài viết đã đăng trên nhóm Facebook AWS Study Group VN](/images/BlogsPosted/blog3.png)
 *Đã đăng lên nhóm Facebook AWS Study Group VN.*
 
-Xây một cơ sở dữ liệu quan hệ phân tán trên nhiều Region từ trước đến nay luôn buộc đội kỹ thuật phải chọn một trong hai hướng: hoặc chấp nhận eventual consistency để đổi lấy độ trễ thấp, hoặc đồng bộ hoá đồng bộ (synchronous replication) giữa các Region cho mọi lần commit để giữ tính nhất quán mạnh, nhưng phải trả giá bằng độ trễ ghi rất cao. Amazon Aurora DSQL, ra mắt GA từ tháng 5/2025 và liên tục bổ sung tính năng trong suốt năm 2026, được AWS thiết kế để phá vỡ đúng sự đánh đổi kinh điển này: đọc với độ trễ thấp ở bất kỳ Region nào, còn ghi vẫn được xác thực nhất quán trên toàn cầu.
+Cơ sở dữ liệu quan hệ phân tán thường phải cân bằng giữa hai mục tiêu khó đi cùng nhau: độ trễ thấp và tính nhất quán mạnh. Nếu mọi lần ghi đều phải đồng bộ chặt chẽ giữa nhiều Region, độ trễ có thể tăng cao. Nếu giảm phối hợp quá nhiều, người dùng lại có thể đọc phải dữ liệu chưa mới nhất.
 
-## 1. Kiến Trúc Tách Rời: Bốn Thành Phần Độc Lập Thay Vì Một Khối Instance
+Amazon Aurora DSQL được thiết kế cho các workload SQL phân tán, active-active, nơi ứng dụng cần cách làm việc quen thuộc với PostgreSQL nhưng vẫn muốn duy trì tính nhất quán mạnh trên nhiều vị trí. Điểm đáng chú ý nằm ở cách dịch vụ tách các nhiệm vụ của database thành nhiều thành phần riêng và dùng cơ chế kiểm tra xung đột tại thời điểm commit.
 
-Khác với mô hình cơ sở dữ liệu truyền thống nơi compute, storage và transaction coordination gắn chặt vào cùng một instance, Aurora DSQL tách toàn bộ hệ thống thành các thành phần độc lập, có thể mở rộng theo chiều ngang riêng biệt.
+## 1. Kiến trúc được tách thành nhiều vai trò
 
-- **Query Processor (QP):** Là nơi tiếp nhận và thực thi câu lệnh SQL tương thích PostgreSQL, chạy trong các Firecracker MicroVM và không giữ trạng thái cục bộ nào. Vì không lưu state, QP có thể được cấp phát và thu hồi gần như tức thời theo tải thực tế — đây cũng là lý do Aurora DSQL có thể scale to zero mà không có cold start đáng kể, khác với Aurora Serverless v2 vẫn cần khoảng 15 giây để resume sau khi tạm dừng.
-- **Adjudicator:** Là thành phần chịu trách nhiệm xử lý xung đột tại thời điểm commit. Mỗi adjudicator được gán một dải khoá (key range) cụ thể; khi một giao dịch động đến dữ liệu thuộc nhiều dải khoá, các adjudicator liên quan sẽ phối hợp với nhau để quyết định giao dịch có được phép commit hay không.
-- **Journal:** Là luồng dữ liệu có thứ tự (ordered stream), nơi các giao dịch đã commit được ghi lại để đảm bảo tính bền vững (durability) và đồng thời dùng để xác nhận việc ghi thành công trở lại cho client.
-- **MVCC Storage Replicas:** Lớp lưu trữ này lưu dữ liệu theo mô hình multi-version concurrency control, cho phép nhiều phiên bản dữ liệu cùng tồn tại để phục vụ các giao dịch đọc tại các thời điểm snapshot khác nhau mà không cần khoá.
+Trong nhiều cơ sở dữ liệu quan hệ truyền thống, phần chạy truy vấn, xử lý giao dịch và lưu trữ thường gắn khá chặt với nhau. Aurora DSQL chọn cách tách các trách nhiệm này ra để từng lớp có thể mở rộng và phục hồi độc lập hơn.
 
-Vì bốn thành phần này tách rời và mở rộng độc lập, Aurora DSQL không có khái niệm "primary instance" như các cơ sở dữ liệu truyền thống — không có điểm lỗi đơn (single point of failure), và một Region hay Availability Zone gặp sự cố không kéo theo gián đoạn ghi ở nơi khác.
+- **Query Processor:** Lớp này nhận các câu lệnh SQL tương thích PostgreSQL và thực thi truy vấn. Query processor không giữ trạng thái lâu dài, nên có thể được tạo thêm hoặc thu hồi theo nhu cầu.
+- **Adjudicator:** Lớp này kiểm tra một giao dịch có được commit an toàn hay không. Mỗi adjudicator phụ trách một dải khóa, và nhiều adjudicator có thể phối hợp nếu giao dịch chạm đến nhiều dải dữ liệu.
+- **Journal:** Thành phần này ghi lại các giao dịch đã commit theo đúng thứ tự. Nó giúp đảm bảo durability và xác nhận rằng thao tác ghi đã được chấp nhận.
+- **MVCC storage replicas:** Lớp lưu trữ giữ nhiều phiên bản dữ liệu, giúp giao dịch đọc lấy được snapshot nhất quán mà không cần chặn giao dịch ghi.
 
-## 2. Optimistic Concurrency Control: Không Khoá, Chỉ Kiểm Tra Xung Đột Khi Commit
+Vì các thành phần này được tách riêng, Aurora DSQL không đi theo mô hình một primary database instance xử lý toàn bộ thao tác ghi. Kiến trúc này hướng đến việc giảm phụ thuộc vào một điểm chính duy nhất và tăng khả năng sẵn sàng khi hạ tầng gặp sự cố.
 
-Phần lõi giúp Aurora DSQL đạt được nhất quán mạnh mà vẫn giữ độ trễ thấp là cơ chế Optimistic Concurrency Control (OCC), khác căn bản với khoá theo hàng (row-level locking) mà PostgreSQL tiêu chuẩn sử dụng.
+## 2. Optimistic Concurrency Control
 
-Với OCC, một giao dịch được thực thi hoàn toàn mà không cần xin khoá trước — hệ thống "lạc quan" rằng phần lớn giao dịch sẽ không xung đột với nhau. Toàn bộ thao tác đọc trong giao dịch dùng timestamp tại thời điểm giao dịch bắt đầu (Tstart), còn việc kiểm tra xung đột chỉ diễn ra ở thời điểm commit (Tcommit): nếu không có giao dịch nào khác đã commit thay đổi lên cùng dữ liệu trong khoảng Tstart–Tcommit, giao dịch được phép hoàn tất; nếu có, giao dịch bị từ chối với lỗi serialization (SQLSTATE 40001) và ứng dụng cần tự thực hiện retry.
+Một ý tưởng quan trọng trong Aurora DSQL là **Optimistic Concurrency Control (OCC)**. Thay vì khóa hàng dữ liệu trước khi xử lý, hệ thống cho phép giao dịch chạy trước và chỉ kiểm tra xung đột khi giao dịch chuẩn bị commit.
 
-Cách tiếp cận này loại bỏ hoàn toàn deadlock và tình trạng một giao dịch chậm chặn các giao dịch khác — hai vấn đề kinh điển của mô hình khoá truyền thống. Đổi lại, ứng dụng viết trên Aurora DSQL cần được thiết kế để xử lý retry như một phần bình thường của luồng xử lý, đặc biệt với các thao tác ghi lặp lại lên cùng một hàng dữ liệu.
+Cơ chế này được gọi là optimistic vì database giả định rằng phần lớn giao dịch sẽ không cùng sửa một dữ liệu tại cùng thời điểm. Một giao dịch đọc dữ liệu từ snapshot lúc nó bắt đầu. Khi commit, hệ thống kiểm tra xem có giao dịch khác đã thay đổi cùng dữ liệu sau snapshot đó hay không. Nếu không có xung đột, giao dịch được commit. Nếu có xung đột, giao dịch thất bại với lỗi serialization và ứng dụng cần retry.
 
-Để việc so sánh Tstart và Tcommit chính xác trên quy mô nhiều Region — nơi đồng hồ vật lý giữa các máy chủ luôn có sai lệch dù rất nhỏ — Aurora DSQL dùng Amazon Time Sync Service kết hợp với ClockBound, một cơ chế không trả về một mốc thời gian chính xác tuyệt đối mà trả về một khoảng thời gian đảm bảo chứa thời điểm thực (ví dụ [10:00:00.123456785, 10:00:00.123456793]). Nhờ biểu diễn thời gian dưới dạng khoảng thay vì điểm, hệ thống có thể xác định chắc chắn sự kiện nào xảy ra trước, hay hai sự kiện có khả năng xảy ra đồng thời — nền tảng để adjudicator đưa ra quyết định commit chính xác mà không cần các node phải liên tục đồng bộ với nhau qua mạng.
+Cách làm này tránh được deadlock và tình trạng một giao dịch lâu chặn các giao dịch khác. Tuy nhiên, ứng dụng cần xem retry là một phần bình thường của luồng xử lý, đặc biệt khi nhiều request cùng cập nhật một hàng dữ liệu.
 
-Aurora DSQL sử dụng strong snapshot isolation, tương đương mức repeatable read của PostgreSQL, chặt hơn read committed nhưng không đòi hỏi chi phí điều phối toàn cục như serializable isolation ở một số cơ sở dữ liệu phân tán khác. Vì các giao dịch chỉ đọc dùng snapshot tại Tstart, chúng không cần xếp hàng chờ và gần như không bao giờ gặp lỗi OCC.
+Với database phân tán, hệ thống cũng cần cách đáng tin cậy để so sánh thời điểm giao dịch giữa nhiều máy. Aurora DSQL sử dụng các cơ chế đồng bộ thời gian của AWS để quyết định commit nhất quán ngay cả khi các node nằm ở nhiều vị trí khác nhau.
 
-## 3. Tương Thích PostgreSQL, Nhưng Không Phải "Aurora PostgreSQL Bản Phân Tán"
+Aurora DSQL cung cấp strong snapshot isolation. Các giao dịch chỉ đọc thường có thể tiếp tục mà không cần chờ khóa ghi, vì chúng đọc từ một snapshot nhất quán thay vì cạnh tranh trực tiếp với writer.
 
-Aurora DSQL dùng chung parser, planner, optimizer và type system với PostgreSQL 16, nên phần lớn cú pháp SQL, kiểu dữ liệu, phép toán số học giữ hành vi giống hệt PostgreSQL tiêu chuẩn. Tuy nhiên đây là một sản phẩm riêng biệt về kiến trúc, không phải một chế độ vận hành khác của Aurora PostgreSQL, và có một số khác biệt quan trọng người dùng cần nắm trước khi thiết kế schema.
+## 3. Tương thích PostgreSQL nhưng vẫn có khác biệt
 
-- **DDL chạy bất đồng bộ:** Các lệnh như `CREATE TABLE` hay `ALTER TABLE` được thực thi như tác vụ nền, cho phép đọc/ghi không gián đoạn trong lúc thay đổi schema, khác với PostgreSQL truyền thống nơi một số thao tác DDL có thể khoá bảng. Đổi lại, khi catalog schema được cập nhật bởi một giao dịch khác trong lúc phiên làm việc đang dùng bản cache cũ, phiên đó có thể nhận lỗi OC001 và cần tải lại catalog.
-- **Lưu trữ theo thứ tự khoá (key-ordered storage):** Khoá chính quyết định cách dữ liệu được phân bố vật lý và cách việc ghi được phân tán giữa các adjudicator, nên việc chọn khoá chính ảnh hưởng trực tiếp đến hiệu năng ghi ở quy mô lớn.
-- **Xác thực qua IAM:** Thay vì chỉ dùng username/password như PostgreSQL thông thường, Aurora DSQL tích hợp xác thực qua AWS IAM, phù hợp với mô hình quản lý danh tính tập trung trong hệ sinh thái AWS.
+Aurora DSQL hỗ trợ hành vi SQL tương thích PostgreSQL trong nhiều trường hợp phổ biến, giúp lập trình viên quen PostgreSQL dễ tiếp cận hơn. Tuy nhiên, không nên xem nó đơn giản là "Aurora PostgreSQL chạy theo kiểu phân tán". Kiến trúc của dịch vụ khác, nên cũng có một số điểm cần tính trước khi thiết kế.
 
-AWS cũng liên tục thu hẹp khoảng cách tương thích — ví dụ tính năng sequences và identity columns (`GENERATED ALWAYS AS IDENTITY`, `CREATE SEQUENCE`) vốn là một trong những tính năng được yêu cầu nhiều nhất, đã được bổ sung vào đầu năm 2026, cho phép tối đa 5.000 sequence trên mỗi database.
+- **DDL bất đồng bộ:** Các thay đổi schema như `CREATE TABLE` hoặc `ALTER TABLE` có thể chạy nền. Điều này giúp giảm gián đoạn, nhưng ứng dụng cần xử lý phù hợp khi metadata schema được cập nhật.
+- **Primary key rất quan trọng:** Dữ liệu được tổ chức theo dải khóa, nên primary key ảnh hưởng đến cách thao tác ghi được phân tán. Nếu chọn khóa không tốt, quá nhiều write có thể dồn vào một vùng.
+- **Tích hợp IAM:** Việc xác thực có thể dùng AWS IAM, phù hợp với cách quản lý danh tính và quyền tập trung trong AWS.
 
-## 4. Thiết Kế Schema Để Tránh Xung Đột: Bài Học Quan Trọng Nhất Khi Dùng OCC
+AWS cũng tiếp tục cải thiện mức độ tương thích PostgreSQL theo thời gian, bao gồm các tính năng thường được yêu cầu như sequences và identity columns.
 
-Vì cơ chế OCC chỉ phát hiện xung đột ở cấp độ hàng dữ liệu, một nguyên tắc thiết kế then chốt trên Aurora DSQL là tránh gộp nhiều trường được cập nhật độc lập vào cùng một hàng. Ví dụ, nếu một bảng `account` gộp chung số dư tài khoản, bộ đếm lượt đăng nhập và thời gian cập nhật cuối vào cùng một hàng, thì dù ba giá trị này về mặt logic hoàn toàn độc lập, mọi thao tác cập nhật lên bất kỳ trường nào cũng sẽ tuần tự hoá lẫn nhau vì chúng chia sẻ cùng một hàng — nghĩa là các giao dịch cập nhật đồng thời sẽ liên tục bị từ chối và phải retry, dù về bản chất không hề xung đột nghiệp vụ.
+## 4. Thiết kế schema khi dùng OCC
 
-Ngoài ra, giao dịch càng mở lâu và càng chạm vào nhiều hàng thì xác suất bị một giao dịch khác "vượt mặt" trước khi commit càng cao, nên các ứng dụng khai thác tốt Aurora DSQL thường giữ giao dịch ngắn và tập trung. Việc tập trung quá nhiều thao tác ghi vào một khoá hoặc dải khoá cụ thể (hot key/hot key range) cũng làm giảm lợi ích của kiến trúc phân tán, vì về bản chất vẫn dồn tải lên một adjudicator duy nhất.
+Với OCC, xung đột được phát hiện ở cấp độ hàng dữ liệu. Vì vậy, thiết kế schema ảnh hưởng rất lớn đến hiệu quả của hệ thống.
 
-## 5. Khi Nào Aurora DSQL Là Lựa Chọn Phù Hợp
+Giả sử một hàng `account` chứa số dư, bộ đếm đăng nhập và thời điểm cập nhật cuối. Ba trường này có thể thuộc các hành động nghiệp vụ khác nhau, nhưng vì nằm trong cùng một hàng, nhiều giao dịch cập nhật các trường khác nhau vẫn có thể xung đột.
 
-Kiến trúc active-active đa Region với nhất quán mạnh khiến Aurora DSQL phù hợp với các hệ thống giao dịch tài chính thời gian thực, bảng xếp hạng (leaderboard) cập nhật liên tục, mạng xã hội, hệ thống microservices và nền tảng SaaS cần độ sẵn sàng cao — những nơi ứng dụng cần phục vụ người dùng ở nhiều khu vực địa lý mà vẫn đảm bảo mọi Region đọc được dữ liệu mới nhất, không có Region "chính" duy nhất làm nút thắt cổ chai.
+Do đó, ứng dụng nên tránh gom quá nhiều giá trị được cập nhật độc lập vào cùng một hàng thường xuyên bị ghi. Giao dịch cũng nên ngắn gọn, vì giao dịch mở càng lâu thì khả năng bị giao dịch khác commit trước và gây xung đột càng cao.
 
-Ngược lại, Aurora DSQL chưa phải lựa chọn tối ưu cho các ứng dụng phụ thuộc nhiều vào tiện ích mở rộng PostgreSQL nâng cao hoặc kiểu dữ liệu tuỳ chỉnh chưa được hỗ trợ đầy đủ, cũng như các workload có đặc điểm ghi liên tục dồn dập lên cùng một hàng dữ liệu — trường hợp này OCC sẽ gây ra tỷ lệ retry cao hơn lợi ích mang lại.
+Một vấn đề khác là hot key hoặc hot key range. Nếu quá nhiều thao tác ghi tập trung vào cùng một dải khóa, hệ thống sẽ khó tận dụng lợi thế phân tán vì tải bị dồn vào một phần cụ thể.
 
-Aurora DSQL hiện có mặt ở 14 AWS Region trên toàn cầu, được các đơn vị như ADP, Cintra, Caylent, DeNA và Robinhood sử dụng cho các hệ thống yêu cầu độ liên tục kinh doanh nghiêm ngặt, đồng thời AWS cung cấp một sandbox trải nghiệm trực tuyến (DSQL Playground) để chạy thử SQL trên một database thật mà không cần tài khoản AWS.
+## 5. Khi nào Aurora DSQL phù hợp?
 
-## Kết Luận
+Aurora DSQL phù hợp với workload cần dữ liệu quan hệ, khả năng hoạt động trên nhiều Region và tính nhất quán mạnh. Ví dụ có thể gồm hệ thống tài chính, nền tảng SaaS, leaderboard, ứng dụng xã hội hoặc backend microservices nơi người dùng ở nhiều khu vực cần nhìn thấy dữ liệu nhất quán.
 
-Cảm ơn mọi người đã dành thời gian đọc bài viết này. Hy vọng những chia sẻ trên phần nào giúp bạn hiểu rõ hơn về cách Aurora DSQL giải quyết bài toán phân tán kinh điển, và có thêm góc nhìn hữu ích khi cân nhắc cho hệ thống của mình.
+Dịch vụ này có thể chưa phù hợp nếu ứng dụng phụ thuộc nhiều vào PostgreSQL extensions hoặc custom types chưa được hỗ trợ, hoặc nếu workload liên tục cập nhật cùng một hàng với tần suất rất cao. Trong trường hợp đó, tỷ lệ retry do OCC tạo ra có thể làm giảm lợi ích của kiến trúc.
+
+Bài học chính là Aurora DSQL không chỉ là một lựa chọn database, mà còn ảnh hưởng đến cách thiết kế ứng dụng và schema. Team cần tính đến transaction, key design và retry logic ngay từ đầu.
+
+## Kết luận
+
+Aurora DSQL cho thấy một hướng tiếp cận của AWS với bài toán cũ trong database phân tán: cân bằng giữa hiệu năng, độ sẵn sàng và tính nhất quán. Bằng cách tách các thành phần database và kiểm tra xung đột khi commit, dịch vụ này có thể hỗ trợ workload phân tán có tính nhất quán mạnh trong khi vẫn giữ cho việc đọc dữ liệu hiệu quả.
+
+Khi đánh giá Aurora DSQL, câu hỏi quan trọng không chỉ là dịch vụ có hỗ trợ SQL hay không. Điều cần xem thêm là access pattern, schema design và cách ứng dụng xử lý retry có phù hợp với mô hình hoạt động của Aurora DSQL hay không.
 
 **Nguồn tham khảo:**
 - <https://aws.amazon.com/blogs/database/concurrency-control-in-amazon-aurora-dsql/>

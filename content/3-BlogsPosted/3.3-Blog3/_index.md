@@ -6,63 +6,71 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# Amazon Aurora DSQL: When a Distributed Database No Longer Has to Trade Off Speed for Consistency
+# Amazon Aurora DSQL: Strong Consistency in a Distributed Database
 
 ![Blog post published on the AWS Study Group VN Facebook group](/images/BlogsPosted/blog3.png)
 *Posted to the AWS Study Group VN Facebook group.*
 
-Building a distributed relational database across multiple Regions has traditionally forced teams into one of two paths: accept eventual consistency to get low latency, or synchronously replicate every commit across Regions to keep strong consistency – at the cost of very high write latency. Amazon Aurora DSQL, which reached General Availability in May 2025 and has kept shipping new features throughout 2026, was designed by AWS to break exactly that classic trade-off: low-latency reads from any Region, while writes are still validated for consistency globally.
+Distributed relational databases often have to balance two goals that are difficult to achieve together: low latency and strong consistency. If every Region must synchronously coordinate every write, latency can become high. If the system reduces coordination too much, users may read stale data.
 
-## 1. A Disaggregated Architecture: Four Independent Components Instead of One Monolithic Instance
+Amazon Aurora DSQL is designed for active-active, distributed SQL workloads where applications need PostgreSQL-style access while still maintaining strong consistency across locations. The interesting part is how the service separates database responsibilities into smaller components and uses optimistic validation at commit time.
 
-Unlike traditional database architectures where compute, storage, and transaction coordination are all bundled into a single instance, Aurora DSQL splits the whole system into independent components that each scale horizontally on their own.
+## 1. Architecture split into separate roles
 
-- **Query Processor (QP):** Receives and executes PostgreSQL-compatible SQL statements, running inside Firecracker MicroVMs and holding no local state. Because it's stateless, a QP can be provisioned and torn down almost instantly based on real load – which is also why Aurora DSQL can scale to zero without a meaningful cold start, unlike Aurora Serverless v2, which still needs roughly 15 seconds to resume after being paused.
-- **Adjudicator:** Handles conflict resolution at commit time. Each adjudicator owns a specific key range; when a transaction touches data spanning multiple key ranges, the relevant adjudicators coordinate with each other to decide whether the transaction is allowed to commit.
-- **Journal:** An ordered stream where committed transactions are recorded to guarantee durability, and which is also used to confirm a successful write back to the client.
-- **MVCC Storage Replicas:** This storage layer keeps data under a multi-version concurrency control model, allowing multiple versions of the data to coexist so read transactions can be served from different snapshot points in time without needing locks.
+Traditional relational databases often package query execution, transaction handling, and storage closely together. Aurora DSQL takes a different approach by separating these responsibilities so each layer can scale and recover more independently.
 
-Because these four components are disaggregated and scale independently, Aurora DSQL has no notion of a "primary instance" the way traditional databases do – there's no single point of failure, and an outage in one Region or Availability Zone doesn't interrupt writes elsewhere.
+- **Query Processor:** This layer receives PostgreSQL-compatible SQL statements and runs query work. Query processors are stateless, so they can be created or removed based on demand.
+- **Adjudicator:** This layer checks whether a transaction can safely commit. Each adjudicator is responsible for a key range, and multiple adjudicators can coordinate when a transaction touches data across ranges.
+- **Journal:** This component records committed transactions in order. It provides durability and helps the system confirm that a write has been accepted.
+- **MVCC storage replicas:** The storage layer keeps multiple versions of data, allowing readers to access a consistent snapshot without blocking writers.
 
-## 2. Optimistic Concurrency Control: No Locking, Conflicts Are Only Checked at Commit Time
+Because these components are separated, Aurora DSQL does not follow the classic model of one primary database instance handling all writes. The architecture is built to reduce dependency on a single primary point and support high availability across infrastructure boundaries.
 
-The mechanism at the core of how Aurora DSQL achieves strong consistency while keeping latency low is Optimistic Concurrency Control (OCC), which is fundamentally different from the row-level locking used by standard PostgreSQL.
+## 2. Optimistic Concurrency Control
 
-Under OCC, a transaction executes in full without ever requesting a lock upfront – the system optimistically assumes that most transactions won't conflict with each other. All reads within a transaction use the timestamp from when the transaction started (Tstart), and conflict checking only happens at commit time (Tcommit): if no other transaction has committed a change to the same data between Tstart and Tcommit, the transaction is allowed to complete; if one has, the transaction is rejected with a serialization error (SQLSTATE 40001) and the application must retry it itself.
+One key idea in Aurora DSQL is **Optimistic Concurrency Control (OCC)**. Instead of locking rows before doing work, the system allows transactions to run first and checks for conflicts only when they try to commit.
 
-This approach completely eliminates deadlocks and the situation where one slow transaction blocks others – two classic problems of the traditional locking model. In exchange, applications built on Aurora DSQL need to be designed to handle retries as a normal part of the request flow, especially for repeated writes to the same row.
+The idea is optimistic because the database assumes most transactions will not touch the same data at the same time. A transaction reads from a snapshot taken when it starts. At commit time, the system verifies whether another transaction changed the same data after that snapshot. If there is no conflict, the transaction commits. If there is a conflict, the transaction fails with a serialization error and the application needs to retry.
 
-To compare Tstart and Tcommit accurately at multi-Region scale – where physical clocks across servers always drift slightly from one another – Aurora DSQL relies on the Amazon Time Sync Service combined with ClockBound, a mechanism that doesn't return a single absolute timestamp but rather a guaranteed interval containing the true time (e.g., [10:00:00.123456785, 10:00:00.123456793]). By representing time as an interval rather than a point, the system can reliably determine which event happened first, or whether two events could have occurred concurrently – the foundation that lets an adjudicator make an accurate commit decision without nodes having to continuously synchronize with each other over the network.
+This design avoids problems such as deadlocks and long transactions blocking other users. However, it also means application code must be ready to handle retries as part of normal behavior, especially when many requests update the same row.
 
-Aurora DSQL uses strong snapshot isolation, equivalent to PostgreSQL's repeatable read level – stricter than read committed but without the global coordination overhead that serializable isolation requires in some other distributed databases. Because read-only transactions use the snapshot at Tstart, they never need to queue and almost never hit an OCC error.
+For a distributed database, the system also needs a reliable way to compare transaction times across machines. Aurora DSQL uses AWS time-synchronization mechanisms so commit decisions can be made consistently even when nodes are spread across locations.
 
-## 3. PostgreSQL-Compatible, But Not "a Distributed Version of Aurora PostgreSQL"
+Aurora DSQL provides strong snapshot isolation. Read-only transactions can usually continue without waiting for write locks, because they read from a consistent snapshot instead of competing with writers.
 
-Aurora DSQL shares its parser, planner, optimizer, and type system with PostgreSQL 16, so most SQL syntax, data types, and arithmetic operations behave identically to standard PostgreSQL. However, this is a separate product architecturally, not just another operating mode of Aurora PostgreSQL, and there are several important differences to understand before designing a schema.
+## 3. PostgreSQL compatibility with important differences
 
-- **DDL runs asynchronously:** Statements like `CREATE TABLE` or `ALTER TABLE` execute as background tasks, allowing uninterrupted reads/writes while the schema is changing – unlike traditional PostgreSQL, where some DDL operations can lock a table. In exchange, if the schema catalog is updated by another transaction while a session is still working off a stale cached copy, that session can receive an OC001 error and needs to reload the catalog.
-- **Key-ordered storage:** The primary key determines how data is physically distributed and how writes are spread across adjudicators, so the choice of primary key directly affects write performance at scale.
-- **IAM-based authentication:** Instead of relying only on username/password like typical PostgreSQL, Aurora DSQL integrates authentication through AWS IAM, fitting naturally into a centralized identity-management model within the AWS ecosystem.
+Aurora DSQL supports PostgreSQL-compatible SQL behavior in many common cases, which makes it easier for developers familiar with PostgreSQL to start using it. Still, it should not be treated as simply "Aurora PostgreSQL running in distributed mode." Its architecture is different, and that leads to some differences developers need to plan for.
 
-AWS has also been steadily narrowing the compatibility gap – for example, sequences and identity columns (`GENERATED ALWAYS AS IDENTITY`, `CREATE SEQUENCE`), one of the most frequently requested features, were added in early 2026, supporting up to 5,000 sequences per database.
+- **Asynchronous DDL:** Schema changes such as `CREATE TABLE` or `ALTER TABLE` can run in the background. This helps reduce disruption, but applications may need to handle catalog refresh behavior when schema metadata changes.
+- **Primary key design matters:** Data is organized by key ranges, so the primary key affects how writes are distributed. A poor key choice can concentrate too many writes in one place.
+- **IAM integration:** Authentication can use AWS IAM, which fits well with centralized AWS identity and permission management.
 
-## 4. Designing Schemas to Avoid Conflicts: The Most Important Lesson When Using OCC
+AWS has also continued improving PostgreSQL compatibility over time, including support for commonly requested features such as sequences and identity columns.
 
-Since OCC only detects conflicts at the row level, a key design principle on Aurora DSQL is avoiding combining independently-updated fields into a single row. For example, if an `account` table bundles a balance, a login counter, and a last-updated timestamp into the same row, then even though these three values are logically completely independent, any update to any one of them will serialize against the others because they share the same row – meaning concurrent update transactions will keep getting rejected and retried, even though there's no real business-level conflict.
+## 4. Schema design under OCC
 
-In addition, the longer a transaction stays open and the more rows it touches, the higher the chance another transaction "beats it" to commit first, so applications that get the most out of Aurora DSQL tend to keep transactions short and focused. Concentrating too many writes on a single key or key range (a hot key / hot key range) also reduces the benefit of the distributed architecture, since it effectively piles load onto a single adjudicator.
+With OCC, conflicts are detected at the row level. This makes schema design very important.
 
-## 5. When Aurora DSQL Is the Right Choice
+Suppose an `account` row contains a balance, login counter, and last-updated timestamp. These fields may represent different business actions, but they still live in the same row. If many transactions update different fields in that row at the same time, they can still conflict because the database sees them as updates to the same row.
 
-An active-active, multi-Region architecture with strong consistency makes Aurora DSQL a good fit for real-time financial transaction systems, continuously-updated leaderboards, social networks, microservices systems, and high-availability SaaS platforms – anywhere an application needs to serve users across multiple geographic regions while guaranteeing every Region reads the latest data, with no single "primary" Region acting as a bottleneck.
+For this reason, applications should avoid placing many independently updated values into one frequently written row. Short transactions also help because the longer a transaction stays open, the more likely another transaction commits a conflicting update first.
 
-On the other hand, Aurora DSQL isn't yet the optimal choice for applications that depend heavily on advanced PostgreSQL extensions or custom data types that aren't fully supported yet, nor for workloads characterized by continuous, heavy writes concentrated on the same row – in that case OCC will cause a retry rate higher than the benefit it provides.
+Another common issue is a hot key or hot key range. If too many writes target the same key range, the system cannot benefit as much from distributed scaling because the load is concentrated on one part of the system.
 
-Aurora DSQL is currently available in 14 AWS Regions worldwide, and is used by organizations such as ADP, Cintra, Caylent, DeNA, and Robinhood for systems that require strict business continuity, while AWS also offers an online sandbox experience (the DSQL Playground) to try SQL against a real database without needing an AWS account.
+## 5. When Aurora DSQL is a good fit
+
+Aurora DSQL is useful for workloads that need relational data, multi-Region availability, and strong consistency. Examples include financial systems, SaaS platforms, leaderboards, social applications, and microservice backends where users in different locations should see consistent data.
+
+It may be less suitable when an application depends heavily on PostgreSQL extensions or custom types that are not supported, or when the workload repeatedly updates the same row at very high frequency. In that case, the retry rate caused by OCC can reduce the benefit of the architecture.
+
+The main lesson is that Aurora DSQL is not only a database choice; it also affects application and schema design. Teams need to design transactions, keys, and retry logic with distributed execution in mind.
 
 ## Conclusion
 
-Thank you for taking the time to read this post. I hope these notes help clarify how Aurora DSQL solves this classic distributed-systems trade-off, and give you a useful perspective to consider when evaluating it for your own systems.
+Aurora DSQL shows one way AWS approaches the old distributed database challenge of balancing performance, availability, and consistency. By separating database components and checking conflicts at commit time, it can support strongly consistent distributed workloads while keeping reads efficient.
+
+For teams evaluating it, the important question is not only whether the service supports SQL, but whether the application's access patterns, schema design, and retry behavior fit the way Aurora DSQL works.
 
 **Reference links:**
 - <https://aws.amazon.com/blogs/database/concurrency-control-in-amazon-aurora-dsql/>

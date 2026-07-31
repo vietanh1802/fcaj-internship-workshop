@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong thời gian thực tập tại **FCAJ** từ **15/6/2026** đến **14/8/2026**, tôi có cơ hội học thêm kiến thức mới, luyện tập những gì đã học ở trường và áp dụng vào môi trường làm việc thực tế.  
+Trong thời gian thực tập tại **FCAJ** từ **15/6/2026** đến **31/7/2026**, tôi có cơ hội học thêm kiến thức mới, luyện tập những gì đã học ở trường và áp dụng vào môi trường làm việc thực tế.  
 Dự án chính của tôi là **triển khai hệ thống RAG để trả lời các câu hỏi đa bước bằng bộ dữ liệu HotpotQA**. Qua dự án này, tôi hiểu rõ hơn về **dịch vụ AWS, hệ thống RAG, viết tài liệu kỹ thuật, Hugo, GitHub Actions và cách sửa lỗi trong quá trình làm việc**.
 
 Về tác phong, tôi cố gắng hoàn thành công việc có trách nhiệm, tuân thủ nội quy thực tập và trao đổi với mentor, đồng nghiệp khi cần hỗ trợ hoặc góp ý.
@@ -16,22 +16,23 @@ Dưới đây là phần tự đánh giá của tôi trong kỳ thực tập:
 | STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Kiến thức và kỹ năng kỹ thuật (AWS & RAG)** | Tôi hiểu và sử dụng được các dịch vụ AWS quan trọng như EC2, S3, IAM và VPC endpoints. Tôi cũng xây dựng và triển khai được pipeline RAG cho câu hỏi đa bước trên HotpotQA. | ✅ | ☐ | ☐ |
-| 2 | **Khả năng học hỏi** | Tôi học thêm các dịch vụ và công cụ mới như S3 Metadata, Cost Categories, Glue, Amplify, Cognito và Hugo trong thời gian ngắn, sau đó áp dụng vào blog và dự án. | ✅ | ☐ | ☐ |
-| 3 | **Chủ động** | Tôi chủ động thử nhiều cách truy xuất dữ liệu cho dự án RAG và tự sửa các lỗi GitHub Pages như baseURL, canonifyURLs và đường dẫn ảnh. | ✅ | ☐ | ☐ |
-| 4 | **Trách nhiệm** | Tôi hoàn thành worklog hằng tuần, nội dung workshop, bài blog và theo dõi các đầu việc chính của dự án RAG. | ✅ | ☐ | ☐ |
+| 2 | **Khả năng học hỏi** | Tôi học thêm nhiều dịch vụ và công cụ AWS trong kỳ thực tập, nhưng vẫn cần thực hành thêm để sử dụng tự tin hơn trong nhiều tình huống khác nhau. | ☐ | ✅ | ☐ |
+| 3 | **Chủ động** | Tôi có cố gắng tự tìm hướng xử lý và sửa lỗi, nhưng vẫn cần chủ động hơn trong việc lên kế hoạch sớm và đặt câu hỏi rõ ràng khi bị vướng. | ☐ | ✅ | ☐ |
+| 4 | **Trách nhiệm** | Tôi hoàn thành worklog, nội dung workshop và bài blog được giao, nhưng một số việc có thể được chuẩn bị sớm hơn và theo dõi kỹ hơn. | ☐ | ✅ | ☐ |
 | 5 | **Kỷ luật** | Tôi nhìn chung vẫn theo đúng tiến độ hằng tuần, nhưng một vài worklog và bài blog còn hoàn thành sát hạn. | ☐ | ✅ | ☐ |
-| 6 | **Tinh thần cải thiện** | Tôi tiếp thu góp ý từ mentor và dùng góp ý đó để cải thiện pipeline RAG, cũng như sửa lỗi build hoặc lỗi theme của Hugo. | ✅ | ☐ | ☐ |
+| 6 | **Tinh thần cải thiện** | Tôi có tiếp thu góp ý từ mentor và chỉnh sửa lại công việc, nhưng vẫn cần tự kiểm tra kỹ hơn trước khi gửi mentor review. | ☐ | ✅ | ☐ |
 | 7 | **Giao tiếp** | Tôi có thể trình bày công việc qua báo cáo, blog và worklog, nhưng vẫn cần luyện tập thêm để báo cáo trực tiếp với mentor ngắn gọn, rõ ý và có thứ tự hơn. | ☐ | ☐ | ✅ |
-| 8 | **Làm việc nhóm** | Tôi phối hợp với mentor và các bạn thực tập sinh trong workshop kết nối hybrid S3 và các buổi review blog. | ✅ | ☐ | ☐ |
+| 8 | **Làm việc nhóm** | Tôi có tham gia các hoạt động nhóm và phối hợp với mentor, các bạn thực tập sinh, nhưng vẫn có thể đóng góp chủ động hơn trong thảo luận chung. | ☐ | ✅ | ☐ |
 | 9 | **Thái độ làm việc** | Tôi tuân thủ nội quy thực tập và giao tiếp lịch sự với mentor, đồng nghiệp và cộng đồng AWS Study Group. | ✅ | ☐ | ☐ |
-| 10 | **Giải quyết vấn đề** | Tôi đã tự sửa một số lỗi kỹ thuật như ảnh avatar sai định dạng, lỗi build GitHub Actions và lỗi trong pipeline RAG. | ✅ | ☐ | ☐ |
-| 11 | **Đóng góp cho dự án/team** | Tôi đóng góp một pipeline RAG chạy được, nội dung blog và tài liệu workshop có thể dùng lại làm tài liệu tham khảo. | ✅ | ☐ | ☐ |
-| 12 | **Tổng thể** | Tôi hoàn thành các mục tiêu chính của kỳ thực tập, tạo ra sản phẩm kỹ thuật cụ thể và tiến bộ ở hầu hết các tiêu chí. | ✅ | ☐ | ☐ |
+| 10 | **Giải quyết vấn đề** | Tôi có thể tự sửa một số lỗi kỹ thuật, nhưng vẫn cần cải thiện cách phân tích vấn đề từng bước và ghi lại cách xử lý rõ ràng hơn. | ☐ | ✅ | ☐ |
+| 11 | **Đóng góp cho dự án/team** | Tôi có đóng góp pipeline RAG, nội dung blog và tài liệu workshop, nhưng dự án vẫn còn có thể cải thiện thêm về độ hoàn thiện và phần đánh giá kết quả. | ☐ | ✅ | ☐ |
+| 12 | **Tổng thể** | Tôi hoàn thành các mục tiêu chính của kỳ thực tập và có tiến bộ trong quá trình làm việc, nhưng vẫn còn nhiều kỹ năng cần tiếp tục rèn luyện. | ☐ | ✅ | ☐ |
 
 ### Cần cải thiện
 
 * Cải thiện tính kỷ luật bằng cách chia đều thời gian làm worklog, workshop và blog, thay vì hoàn thành gần sát hạn.
 * Cải thiện kỹ năng giao tiếp bằng cách chuẩn bị phần cập nhật tiến độ ngắn gọn và rõ ràng hơn, đặc biệt khi báo cáo trực tiếp với mentor.
+* Tự kiểm tra kỹ hơn trước khi nộp nội dung và ghi lại các bước xử lý lỗi rõ ràng hơn.
 
 ### Đóng góp cá nhân
 
