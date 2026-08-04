@@ -15,24 +15,26 @@ Below is my self-assessment for the internship:
 
 | No. | Criteria | Description | Good | Fair | Average |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Technical knowledge and skills (AWS & RAG)** | I understood and used important AWS services such as EC2, S3, IAM, and VPC endpoints. I also built and deployed a RAG pipeline for multi-hop questions on HotpotQA. | ✅ | ☐ | ☐ |
-| 2 | **Ability to learn** | I learned several new AWS services and tools during the internship, but I still need more hands-on practice to use them confidently in different situations. | ☐ | ✅ | ☐ |
-| 3 | **Initiative** | I tried to explore solutions and fix issues by myself, but I still need to be more proactive in planning tasks earlier and asking clearer questions when blocked. | ☐ | ✅ | ☐ |
-| 4 | **Responsibility** | I completed the required worklogs, workshop content, and blog posts, but some tasks could have been prepared earlier and tracked more carefully. | ☐ | ✅ | ☐ |
-| 5 | **Discipline** | I generally followed the weekly schedule, but some worklogs and blog tasks were still finished close to the deadline. | ☐ | ✅ | ☐ |
-| 6 | **Willingness to improve** | I listened to mentor feedback and made improvements, but I should review my own work more carefully before asking for feedback. | ☐ | ✅ | ☐ |
-| 7 | **Communication** | I can explain my work in written reports, blogs, and worklogs, but I still need more practice giving short, clear, and well-organized verbal updates to mentors. | ☐ | ☐ | ✅ |
-| 8 | **Teamwork** | I joined team activities and worked with mentors and other interns, but I can still contribute more actively during group discussions. | ☐ | ✅ | ☐ |
-| 9 | **Work attitude** | I followed internship rules and communicated respectfully with mentors, teammates, and the AWS Study Group community. | ✅ | ☐ | ☐ |
-| 10 | **Problem-solving** | I was able to fix several technical issues, but I still need to improve the way I analyze problems step by step and document the solution clearly. | ☐ | ✅ | ☐ |
-| 11 | **Contribution to the project/team** | I contributed a working RAG pipeline, blog content, and workshop documentation, but the project still has room for improvement in polish and evaluation. | ☐ | ✅ | ☐ |
-| 12 | **Overall** | I completed the main internship goals and improved through the process, but I still have several skills to strengthen after the internship. | ☐ | ✅ | ☐ |
+| 1 | **Technical knowledge and skills (AWS & RAG)** | I understood and used important AWS services such as EC2, S3, IAM, and VPC endpoints. I also built and deployed a complete RAG pipeline for multi-hop questions on HotpotQA, from data processing to the deployed API. | ✅ | ☐ | ☐ |
+| 2 | **Ability to learn** | I picked up several new AWS services and tools quickly during the internship and was able to apply them directly to my project, such as S3 Vectors, VPC endpoints, and GitHub Actions. | ✅ | ☐ | ☐ |
+| 3 | **Initiative** | I explored solutions and fixed most issues by myself before asking for help, but I can still be more proactive in planning tasks earlier and raising blockers sooner. | ☐ | ✅ | ☐ |
+| 4 | **Responsibility** | I completed all required worklogs, workshop content, and blog posts on time, and I took ownership of my project tasks until they were finished. | ✅ | ☐ | ☐ |
+| 5 | **Discipline** | I followed the weekly schedule and internship rules, but some worklogs and blog tasks were still finished close to the deadline. | ☐ | ✅ | ☐ |
+| 6 | **Willingness to improve** | I listened carefully to mentor feedback and applied it in the next version of my work, especially for the workshop documents and the structure of my report. | ✅ | ☐ | ☐ |
+| 7 | **Communication** | I can explain my work clearly in written reports, blogs, and worklogs, but I still need more practice giving short and well-organized verbal updates to mentors. | ☐ | ✅ | ☐ |
+| 8 | **Teamwork** | I joined team activities and worked well with mentors and other interns, but I can still contribute more actively during group discussions. | ☐ | ✅ | ☐ |
+| 9 | **Work attitude** | I followed internship rules and communicated respectfully and positively with mentors, teammates, and the AWS Study Group community. | ✅ | ☐ | ☐ |
+| 10 | **Problem-solving** | I solved several technical issues such as the slow reranking step and deployment limits, but I can still improve how I analyze problems step by step and document the solution. | ☐ | ✅ | ☐ |
+| 11 | **Contribution to the project/team** | I contributed a working RAG pipeline with an evaluation flow, together with blog content and workshop documentation that other members can reuse. | ✅ | ☐ | ☐ |
+| 12 | **Overall** | I completed all the main internship goals, delivered a deployed project, and improved my technical and writing skills, while keeping a few soft skills to strengthen further. | ✅ | ☐ | ☐ |
 
 ### Needs Improvement
 
 * Improve discipline by spreading worklogs, workshop tasks, and blog writing more evenly instead of finishing them near the deadline.
 * Improve communication by preparing shorter and clearer progress updates, especially when reporting directly to mentors.
-* Review technical work more carefully before submission and document troubleshooting steps in a clearer way.
+* Be more proactive in planning tasks earlier and raising blockers sooner instead of trying to solve everything alone first.
+* Contribute more actively in group discussions and share my findings with other interns earlier.
+* Analyze problems in a more structured way and document troubleshooting steps more clearly for future reference.
 
 ### Personal Contribution
 
