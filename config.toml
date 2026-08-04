@@ -18,6 +18,8 @@ home = [ "HTML", "RSS", "JSON"]
   description = ""
   author = "anh.vu3577@hcmut.edu.vn"
   showVisitedLinks = true
+  # Fixed "Last Updated" date shown in the sidebar footer (format: DD-MM-YYYY)
+  lastUpdated = "31-07-2026"
   disableBreadcrumb = false
   disableNextPrev = false
   
